@@ -7,22 +7,11 @@ A. getElementById:
    1. An HTML page ID is unique.
    2. Using getElementById returns only one element.
    3. Even if there are multiple Ids with the same name, getElementById shows the fastest method.(According to HTML rules, IDs should not be duplicated.)
-   example:
-     <p id="title">Hello</p>
-     <p id="title">My name is ID</p>  
-     <p id="title">Hello World</p>  
-     const element = document.getElementById("title");
-     console.log(element.innerText);
-     output:Hello
    4. It does not return an HTMLCollection or NodeList, but directly an element.
 
 
 B. getElementsByClassName:
-    1. Selecting elements by class selects all elements that have the same class.example: 
-        <p class="text">Hello</p>
-        <p class="text">World</p>
-        const elements = document.getElementsByClassName("text");
-        console.log(elements);      
+    1. Selecting elements by class selects all elements that have the same class. 
     2. Returns multiple elements.  
     3. It's not an array, it's an HTMLCollection.
     4. Specific element can be accessed by index number.    
@@ -58,18 +47,10 @@ D. querySelectorAll:
 
   Step 3: Insert into DOM.
   .appendChild() or .insertBefore() is used to select where in the DOM want to insert.
-  <div id="container">
-    <p>Existing paragraph</p>
-  </div>
 
   const container = document.getElementById("container");
   container.appendChild(newElement);
 
- Resulting HTML:
- <div id="container">
-   <p>Existing paragraph</p>
-   <p id="newP" class="text">Hello, I am Jui!</p>
- </div>
  
 3.QUESTION: What is Event Bubbling? And how does it work?
 
@@ -81,24 +62,7 @@ D. querySelectorAll:
   b.Then propagates upwards to the ancestor elements
   c.If all parent elements have listeners, they are triggered
   d.Bubbling occurs in the case of event types: click, keypress, mouseover, etc.
-  example:
-  HTML:
-  <div id="parent">
-    <p>Parent Div</p>
-    <button id="child">Click Me</button>
-  </div>
-  JavaScript:
-  const parent = document.getElementById("parent");
-  const child = document.getElementById("child");
-
-   parent.addEventListener("click", function() {
-   console.log("Parent clicked!");
-   });
-
-   child.addEventListener("click", function() {
-   console.log("Child clicked!");
-   });
-
+  
    First the click listener of the child element is triggered. Then the event goes to the parent element. This is called event bubbling.
 
    
@@ -114,20 +78,6 @@ D. querySelectorAll:
    2. If a new child element is added at runtime, the parent listener will automatically fire.
    3. Code is simple and maintainable.
 
-   example: 
-   HTML:
-   <ul id="menu">
-     <li>Home</li>
-     <li>About</li>
-     <li>Contact</li>
-   </ul>
-   JavaScript:
-   const menu = document.getElementById("menu");
-   menu.addEventListener("click", function(event) {
-    if(event.target.tagName === "LI") {
-        alert("You clicked: " + event.target.innerText);
-    }
-   });
 
 5. QUESTION: 5. What is the difference between preventDefault() and stopPropagation() methods?
 
@@ -137,41 +87,11 @@ a. preventDefault()
    2. It stops what the browser would normally do (such as following a link or submitting a form).
    3. Common use cases: link click, form submit, right-click menu, keypress, etc.
    4. Useful for controlling user interaction.
-   5.example:
-   html:
-   <a href="https://www.google.com" id="myLink">Go to Google</a> 
-
-   JavaScript:
-   const link = document.getElementById("myLink");
-   link.addEventListener("click", function(event) {
-    event.preventDefault();  
-    alert("Link clicked but not navigated!");
-   });
-
-   output:
-   The alert will appear but the page will not go to Google.
+   5. The alert will appear but the page will not go to Google.
 
 
 b. stopPropagation()
    1. Stops event bubbling / capturing.
    2. Clicking on a child can prevent the parent event.
    3. Use case: control nested elements event handling.
-   4. example:
-    html:
-     <div id="parent">
-       <p>Parent Div</p>
-       <a href="https://google.com" id="child">Click Me</a>
-     </div>
-
-     JavaScript:
-     const parent = document.getElementById("parent");
-     const child = document.getElementById("child");
-     parent.addEventListener("click", function() {
-     console.log("Parent clicked!");
-     });
-     child.addEventListener("click", function(event) {       
-     console.log("Child clicked!");
-     event.stopPropagation();
-     });
-
-     output: When the button is clicked, only Child clicked! will be printed. Parent listener will not be triggered.
+   4. output: When the button is clicked, only Child clicked! will be printed. Parent listener will not be triggered.
