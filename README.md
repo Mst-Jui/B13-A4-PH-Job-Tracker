@@ -11,25 +11,32 @@ A. getElementById:
 
 
 B. getElementsByClassName:
-    1. Selecting elements by class selects all elements that have the same class. 
+    1. Selecting elements by class selects all elements that have the same class.
+
     2. Returns multiple elements.  
     3. It's not an array, it's an HTMLCollection.
-    4. Specific element can be accessed by index number.    
+    4. Specific element can be accessed by index number. 
+
     5. All elements can be accessed using a loop.
     6. This is a live collection. The collection automatically updates when the DOM changes.
-    7. No need to use dot (.) 
+
+    7. No need to use dot (.) .
     
 C. querySelector:
     1. Using CSS selectors, elements can be selected by ID, class, tag — all of which can be selected.
+
     2. Returns only the first matching element.
     3. Returns HTMLElement object.
     4. Dot (.) and hash (#) must be used.
     5. Advanced selector can be used. document.querySelector("div p");
-		
+
+
 D. querySelectorAll:
-    1.Use CSS selectors to select multiple elements. Class, id, tag — all can be selected.
+   1.Use CSS selectors to select multiple elements. Class, id, tag — all can be selected.
+
     2. Returns all matching elements (NodeList).
     3. Specific elements can be accessed using the index number.
+
     4. The forEach loop can be used.
     5. Dot (.) and hash (#) must be used.
     6. This is a static collection (not live). It does not automatically update if the DOM changes. 
@@ -37,31 +44,32 @@ D. querySelectorAll:
 2.QUESTION: How do you create and insert a new element into the DOM?
 
  ANSWER:
-  Step-1. Creating a new element.
-  const newElement = document.createElement("p");
+   Step-1. Creating a new element.
+    const newElement = document.createElement("p");
 
-  step-2. Adding content or attributes to an element.
-  newElement.innerText = "Hello, I am Jui";
-  newElement.id = "newP";
-  newElement.className = "text";
+   step-2. Adding content or attributes to an element.
+    newElement.innerText = "Hello, I am Jui";
+    newElement.id = "newP";
+    newElement.className = "text";
 
-  Step 3: Insert into DOM.
-  .appendChild() or .insertBefore() is used to select where in the DOM want to insert.
+  Step-3: Insert into DOM.
+    .appendChild() or .insertBefore() is used to select where in the DOM want to insert.
 
-  const container = document.getElementById("container");
-  container.appendChild(newElement);
+    const container = document.getElementById("container");
+    container.appendChild(newElement);
 
  
 3.QUESTION: What is Event Bubbling? And how does it work?
 
  ANSWER: 
-  When an event is triggered on an element (such as a click), that event "bubbles" from the child element to the parent element, meaning that the event is also triggered on the elements above it if they have listeners.
+     When an event is triggered on an element (such as a click), that event "bubbles" from the child element to the parent element, meaning that the event is also triggered on the elements above it if they have listeners.
 
   Steps:
-  a.The event starts from the target element
-  b.Then propagates upwards to the ancestor elements
-  c.If all parent elements have listeners, they are triggered
-  d.Bubbling occurs in the case of event types: click, keypress, mouseover, etc.
+    1.The event starts from the target element
+    2.Then propagates upwards to the ancestor elements
+    3.If all parent elements have listeners, they are triggered
+
+    4.Bubbling occurs in the case of event types: click, keypress, mouseover, etc.
   
    First the click listener of the child element is triggered. Then the event goes to the parent element. This is called event bubbling.
 
@@ -75,6 +83,7 @@ D. querySelectorAll:
 
    Why is Event Delegation useful?
    1. Attaching a separate event listener to each child element takes up a lot of memory. All children can be handled with a single parent listener.
+
    2. If a new child element is added at runtime, the parent listener will automatically fire.
    3. Code is simple and maintainable.
 
