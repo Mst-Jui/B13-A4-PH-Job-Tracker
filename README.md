@@ -24,8 +24,8 @@ C. querySelector:
     2. Returns only the first matching element.
     3. Returns HTMLElement object.
     4. Dot (.) and hash (#) must be used.
-    5. Advanced selector can be used.example : 
-        document.querySelector("div p");
+    5. Advanced selector can be used. document.querySelector("div p");
+		
 D. querySelectorAll:
     1.Use CSS selectors to select multiple elements. Class, id, tag — all can be selected.
     2. Returns all matching elements (NodeList).
